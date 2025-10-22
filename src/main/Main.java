@@ -1,17 +1,45 @@
 package main;
 
 import Pokemon.Pokemon0;
+import Pokemon.Pokemon;
+import Pokemon.type.PokemonEau;
+import Pokemon.type.PokemonFeu;
 
 public class Main {
-    public static void main(String[] args) {
 
-        IO.println("TEST POKEMON 0");
+    private static void testPokemon0(){
         Pokemon0 p1 = new Pokemon0("Rhinolove");
         Pokemon0 p2 = new Pokemon0("Chovsourir");
         p1.log(p1.toString());
         p2.log(p2.toString());
         p1.attaquer(p2);
         p2.log(p2.toString());
+    }
+
+    private static void testPokemonTypes(){
+        PokemonEau p1 = new PokemonEau("PokéEAU");
+        PokemonFeu p2 = new PokemonFeu("PokéFEU");
+        p1.log(p1.toString());
+        p2.log(p2.toString());
+        p1.attaquer(p2);
+        p2.attaquer(p1);
+        p1.log(p1.toString());
+        p2.log(p2.toString());
+    }
+
+
+
+
+
+    public static void main(String[] args) {
+
+        IO.println("---------- TEST POKEMON 0 ----------");
+        testPokemon0();
+
+        IO.println("---------- TEST POKEMON TYPES ----------");
+        testPokemonTypes();
 
     }
 }
+
+
