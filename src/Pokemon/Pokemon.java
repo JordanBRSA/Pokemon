@@ -3,7 +3,7 @@ package Pokemon;
 import java.util.Random;
 import Pokemon.type.TypePokemon;
 
-public abstract class  Pokemon {
+public abstract class Pokemon {
 
     private String nom;
     private int niveau;
@@ -72,13 +72,12 @@ public abstract class  Pokemon {
         return hp == 0;     // retourne vrai si le pokémon est KO
     }
 
-    public void soigner(){
-        setHp(2*this.niveau);
-    }
+    public void soigner(){setHp(2*this.niveau);}
 
     public void subir(Pokemon pokemon){
         this.hp -= (int)pokemon.getAtk();
     }
+
     @Override
     public String toString(){
         String rep ="";
