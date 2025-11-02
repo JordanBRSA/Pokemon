@@ -36,7 +36,19 @@ public class Main {
         d1.capturerPokemons();
         d2.capturerPokemons();
 
+
+        IO.print(d1.peutCombattre());
+        IO.println(d1.getSacADos().toArray().length);
+
+        IO.print(d2.peutCombattre());
+        IO.println(d2.getSacADos().toArray().length);
+
+        IO.print("\n");
+        IO.println(d1.toString());
+        IO.println(d2.toString());
+
         d1.combattre(d2);
+
     }
 
     public static void main(String[] args) {
@@ -46,10 +58,9 @@ public class Main {
 //
 //        IO.println("---------- TEST POKEMON TYPES ----------");
 //        testPokemonTypes();
-
+//
         IO.println("---------- TEST DRESSEUR ----------");
         testDresseur();
-
     }
 }
 

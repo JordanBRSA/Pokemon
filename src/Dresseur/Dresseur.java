@@ -49,10 +49,10 @@ public class Dresseur {
     public void capturerPokemons(){
 
         Random randomNumbers = new Random();
-        int nbPokemon = randomNumbers.nextInt(1,3);
-        int typePokemon = randomNumbers.nextInt(1,3);
+        int nbPokemon = randomNumbers.nextInt(0,3);
 
         for(int i=0;i<= nbPokemon;i++){
+            int typePokemon = randomNumbers.nextInt(1,4);
 
             switch(typePokemon){
 
@@ -83,11 +83,9 @@ public class Dresseur {
             }
             else{
                 IO.println("Tous les pokémons sont KO !");
-
             }
         }
         return null;
-
     }
 
     public void prendreArgent( Dresseur dresseur ){
@@ -95,7 +93,40 @@ public class Dresseur {
         this.setArgent(argent+10);
     }
 
-    public void combattre( Dresseur d ){
+
+    public void combattre( Dresseur dresseur ){
+
+        while(this.peutCombattre() && dresseur.peutCombattre()){
+            while(!this.prochainPokemon().isKO() && !dresseur.prochainPokemon().isKO() ){
+
+                Pokemon pokemonATK = this.prochainPokemon();
+                Pokemon pokemonDEF = dresseur.prochainPokemon();
+
+                IO.println(pokemonATK.toString());
+                IO.println(pokemonDEF.toString());
+
+                IO.println(pokemonATK.getNom() + " VS " + pokemonDEF.getNom());
+                while(pokemonATK.getHp() >= 0 || pokemonDEF.getHp() >= 0 ){
+                    pokemonDEF.subir(pokemonATK);
+                    pokemonATK.subir(pokemonDEF);
+                }
+            }
+            if(this.prochainPokemon() == null){
+                IO.println("Le joueur "+this.getNom() +"a perdu ! Il perd 10 pièces !\n" +
+                        dresseur.getNom() +"a gagné ! Il gagne 10 pièces !");
+                this.prendreArgent(dresseur);
+            }
+            if(dresseur.prochainPokemon() == null){
+                IO.println("Le joueur "+dresseur.getNom() +"a perdu ! Il perd 10 pièces !\n" +
+                        this.getNom() +"a gagné ! Il gagne 10 pièces !");
+                dresseur.prendreArgent(this);
+            }
+        }
+
+
+
+
+
 
     }
 

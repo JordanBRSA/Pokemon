@@ -85,7 +85,7 @@ public abstract class Pokemon {
         rep +="\nJe suis de niveau " +this.getNiveau();
         rep +="\nJ'ai "+ this.getHp()+" points de vie";
         rep +="\nMon attaque de base est de "+ this.getAtk();
-        rep +="\nJe suis de type "+this.getTypePokemon();
+        rep +="\nJe suis de type "+this.getTypePokemon()+ "\n";
         return rep;
     }
 
